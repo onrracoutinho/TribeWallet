@@ -22,7 +22,7 @@ namespace TribeWallet.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("TribeWallet.Entities.CompromissoFinanceiro", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.CompromissoFinanceiro", b =>
                 {
                     b.Property<Guid>("CompromissoFinanceiroId")
                         .HasColumnType("uuid")
@@ -33,9 +33,19 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character varying(80)")
                         .HasColumnName("categoria");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<DateTime>("Data")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("data");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
 
                     b.Property<Guid>("GrupoId")
                         .HasColumnType("uuid")
@@ -61,6 +71,12 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<decimal>("ValorTotal")
                         .HasPrecision(14, 2)
                         .HasColumnType("numeric(14,2)")
@@ -72,6 +88,9 @@ namespace TribeWallet.Migrations
                     b.HasIndex("Data")
                         .HasDatabaseName("ix_compromissos_financeiros_data");
 
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_compromissos_financeiros_deleted_at");
+
                     b.HasIndex("GrupoId")
                         .HasDatabaseName("ix_compromissos_financeiros_grupo_id");
 
@@ -82,11 +101,21 @@ namespace TribeWallet.Migrations
                     b.ToTable("compromissos_financeiros", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Grupo", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Grupo", b =>
                 {
                     b.Property<Guid>("GrupoId")
                         .HasColumnType("uuid")
                         .HasColumnName("grupo_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
 
                     b.Property<string>("Descricao")
                         .HasMaxLength(500)
@@ -104,8 +133,17 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
                     b.HasKey("GrupoId")
                         .HasName("pk_grupos");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_grupos_deleted_at");
 
                     b.HasIndex("Token")
                         .IsUnique()
@@ -114,11 +152,17 @@ namespace TribeWallet.Migrations
                     b.ToTable("grupos", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.HistoricoAlteracao", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.HistoricoAlteracao", b =>
                 {
                     b.Property<Guid>("HistoricoAlteracaoId")
                         .HasColumnType("uuid")
                         .HasColumnName("historico_alteracao_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
 
                     b.Property<string>("DadosAntes")
                         .HasColumnType("jsonb")
@@ -131,6 +175,10 @@ namespace TribeWallet.Migrations
                     b.Property<DateTime>("DataHora")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("data_hora");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
 
                     b.Property<string>("Entidade")
                         .IsRequired()
@@ -151,6 +199,12 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<Guid>("UsuarioId")
                         .HasColumnType("uuid")
                         .HasColumnName("usuario_id");
@@ -160,6 +214,9 @@ namespace TribeWallet.Migrations
 
                     b.HasIndex("DataHora")
                         .HasDatabaseName("ix_historico_alteracoes_data_hora");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_historico_alteracoes_deleted_at");
 
                     b.HasIndex("Token")
                         .IsUnique()
@@ -174,11 +231,21 @@ namespace TribeWallet.Migrations
                     b.ToTable("historico_alteracoes", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Integrante", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Integrante", b =>
                 {
                     b.Property<Guid>("IntegranteId")
                         .HasColumnType("uuid")
                         .HasColumnName("integrante_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
 
                     b.Property<Guid>("GrupoId")
                         .HasColumnType("uuid")
@@ -189,12 +256,21 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<Guid>("UsuarioId")
                         .HasColumnType("uuid")
                         .HasColumnName("usuario_id");
 
                     b.HasKey("IntegranteId")
                         .HasName("pk_integrantes");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_integrantes_deleted_at");
 
                     b.HasIndex("GrupoId")
                         .HasDatabaseName("ix_integrantes_grupo_id");
@@ -210,7 +286,7 @@ namespace TribeWallet.Migrations
                     b.ToTable("integrantes", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.IntegranteCompromisso", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.IntegranteCompromisso", b =>
                 {
                     b.Property<Guid>("IntegranteCompromissoId")
                         .HasColumnType("uuid")
@@ -220,6 +296,16 @@ namespace TribeWallet.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("compromisso_id");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
                     b.Property<Guid>("IntegranteId")
                         .HasColumnType("uuid")
                         .HasColumnName("integrante_id");
@@ -228,6 +314,12 @@ namespace TribeWallet.Migrations
                         .IsRequired()
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
 
                     b.Property<decimal>("ValorDevedor")
                         .HasPrecision(14, 2)
@@ -247,6 +339,9 @@ namespace TribeWallet.Migrations
                     b.HasIndex("CompromissoId")
                         .HasDatabaseName("ix_integrantes_compromissos_compromisso_id");
 
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_integrantes_compromissos_deleted_at");
+
                     b.HasIndex("Token")
                         .IsUnique()
                         .HasDatabaseName("ix_integrantes_compromissos_token");
@@ -258,15 +353,25 @@ namespace TribeWallet.Migrations
                     b.ToTable("integrantes_compromissos", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Notificacao", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Notificacao", b =>
                 {
                     b.Property<Guid>("NotificacaoId")
                         .HasColumnType("uuid")
                         .HasColumnName("notificacao_id");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<DateTime>("DataEnvio")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("data_envio");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
 
                     b.Property<string>("Entidade")
                         .IsRequired()
@@ -299,6 +404,12 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<Guid>("UsuarioDestinoId")
                         .HasColumnType("uuid")
                         .HasColumnName("usuario_destino_id");
@@ -309,6 +420,9 @@ namespace TribeWallet.Migrations
 
                     b.HasKey("NotificacaoId")
                         .HasName("pk_notificacoes");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_notificacoes_deleted_at");
 
                     b.HasIndex("Token")
                         .IsUnique()
@@ -326,7 +440,7 @@ namespace TribeWallet.Migrations
                     b.ToTable("notificacoes", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Pagamento", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Pagamento", b =>
                 {
                     b.Property<Guid>("PagamentoId")
                         .HasColumnType("uuid")
@@ -337,9 +451,19 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character varying(2048)")
                         .HasColumnName("comprovante_url");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<DateTime>("Data")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("data");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
 
                     b.Property<Guid>("IntegranteCompromissoId")
                         .HasColumnType("uuid")
@@ -354,6 +478,12 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<decimal>("Valor")
                         .HasPrecision(14, 2)
                         .HasColumnType("numeric(14,2)")
@@ -365,6 +495,9 @@ namespace TribeWallet.Migrations
                     b.HasIndex("Data")
                         .HasDatabaseName("ix_pagamentos_data");
 
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_pagamentos_deleted_at");
+
                     b.HasIndex("IntegranteCompromissoId")
                         .HasDatabaseName("ix_pagamentos_integrante_compromisso_id");
 
@@ -375,7 +508,7 @@ namespace TribeWallet.Migrations
                     b.ToTable("pagamentos", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Relatorio", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Relatorio", b =>
                 {
                     b.Property<Guid>("RelatorioId")
                         .HasColumnType("uuid")
@@ -390,9 +523,19 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character varying(2048)")
                         .HasColumnName("conteudo_url");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<DateTime>("DataHora")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("data_hora");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
 
                     b.Property<int>("Tipo")
                         .HasColumnType("integer")
@@ -402,6 +545,12 @@ namespace TribeWallet.Migrations
                         .IsRequired()
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
 
                     b.Property<Guid>("UsuarioId")
                         .HasColumnType("uuid")
@@ -413,6 +562,9 @@ namespace TribeWallet.Migrations
                     b.HasIndex("CompromissoId")
                         .HasDatabaseName("ix_relatorios_compromisso_id");
 
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_relatorios_deleted_at");
+
                     b.HasIndex("Token")
                         .IsUnique()
                         .HasDatabaseName("ix_relatorios_token");
@@ -423,11 +575,21 @@ namespace TribeWallet.Migrations
                     b.ToTable("relatorios", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Usuario", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Usuario", b =>
                 {
                     b.Property<Guid>("UsuarioId")
                         .HasColumnType("uuid")
                         .HasColumnName("usuario_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -463,6 +625,12 @@ namespace TribeWallet.Migrations
                         .HasColumnType("character(64)")
                         .HasColumnName("token");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -471,6 +639,9 @@ namespace TribeWallet.Migrations
 
                     b.HasKey("UsuarioId")
                         .HasName("pk_usuarios");
+
+                    b.HasIndex("DeletedAt")
+                        .HasDatabaseName("ix_usuarios_deleted_at");
 
                     b.HasIndex("Email")
                         .IsUnique()
@@ -487,9 +658,9 @@ namespace TribeWallet.Migrations
                     b.ToTable("usuarios", (string)null);
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.CompromissoFinanceiro", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.CompromissoFinanceiro", b =>
                 {
-                    b.HasOne("TribeWallet.Entities.Grupo", "Grupo")
+                    b.HasOne("TribeWallet.Domain.Entities.Grupo", "Grupo")
                         .WithMany("Compromissos")
                         .HasForeignKey("GrupoId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -499,9 +670,9 @@ namespace TribeWallet.Migrations
                     b.Navigation("Grupo");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.HistoricoAlteracao", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.HistoricoAlteracao", b =>
                 {
-                    b.HasOne("TribeWallet.Entities.Usuario", "Usuario")
+                    b.HasOne("TribeWallet.Domain.Entities.Usuario", "Usuario")
                         .WithMany("HistoricoAlteracoes")
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -511,16 +682,16 @@ namespace TribeWallet.Migrations
                     b.Navigation("Usuario");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Integrante", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Integrante", b =>
                 {
-                    b.HasOne("TribeWallet.Entities.Grupo", "Grupo")
+                    b.HasOne("TribeWallet.Domain.Entities.Grupo", "Grupo")
                         .WithMany("Integrantes")
                         .HasForeignKey("GrupoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_integrantes_grupos_grupo_id");
 
-                    b.HasOne("TribeWallet.Entities.Usuario", "Usuario")
+                    b.HasOne("TribeWallet.Domain.Entities.Usuario", "Usuario")
                         .WithMany("Integrantes")
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -532,16 +703,16 @@ namespace TribeWallet.Migrations
                     b.Navigation("Usuario");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.IntegranteCompromisso", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.IntegranteCompromisso", b =>
                 {
-                    b.HasOne("TribeWallet.Entities.CompromissoFinanceiro", "Compromisso")
+                    b.HasOne("TribeWallet.Domain.Entities.CompromissoFinanceiro", "Compromisso")
                         .WithMany("Participacoes")
                         .HasForeignKey("CompromissoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_integrantes_compromissos_compromissos_financeiros_compromis");
 
-                    b.HasOne("TribeWallet.Entities.Integrante", "Integrante")
+                    b.HasOne("TribeWallet.Domain.Entities.Integrante", "Integrante")
                         .WithMany("Compromissos")
                         .HasForeignKey("IntegranteId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -553,16 +724,16 @@ namespace TribeWallet.Migrations
                     b.Navigation("Integrante");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Notificacao", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Notificacao", b =>
                 {
-                    b.HasOne("TribeWallet.Entities.Usuario", "UsuarioDestino")
+                    b.HasOne("TribeWallet.Domain.Entities.Usuario", "UsuarioDestino")
                         .WithMany("NotificacoesRecebidas")
                         .HasForeignKey("UsuarioDestinoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_notificacoes_usuarios_usuario_destino_id");
 
-                    b.HasOne("TribeWallet.Entities.Usuario", "UsuarioOrigem")
+                    b.HasOne("TribeWallet.Domain.Entities.Usuario", "UsuarioOrigem")
                         .WithMany("NotificacoesEnviadas")
                         .HasForeignKey("UsuarioOrigemId")
                         .OnDelete(DeleteBehavior.SetNull)
@@ -573,9 +744,9 @@ namespace TribeWallet.Migrations
                     b.Navigation("UsuarioOrigem");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Pagamento", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Pagamento", b =>
                 {
-                    b.HasOne("TribeWallet.Entities.IntegranteCompromisso", "IntegranteCompromisso")
+                    b.HasOne("TribeWallet.Domain.Entities.IntegranteCompromisso", "IntegranteCompromisso")
                         .WithMany("Pagamentos")
                         .HasForeignKey("IntegranteCompromissoId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -585,16 +756,16 @@ namespace TribeWallet.Migrations
                     b.Navigation("IntegranteCompromisso");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Relatorio", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Relatorio", b =>
                 {
-                    b.HasOne("TribeWallet.Entities.CompromissoFinanceiro", "Compromisso")
+                    b.HasOne("TribeWallet.Domain.Entities.CompromissoFinanceiro", "Compromisso")
                         .WithMany("Relatorios")
                         .HasForeignKey("CompromissoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_relatorios_compromissos_financeiros_compromisso_id");
 
-                    b.HasOne("TribeWallet.Entities.Usuario", "Usuario")
+                    b.HasOne("TribeWallet.Domain.Entities.Usuario", "Usuario")
                         .WithMany("Relatorios")
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -606,31 +777,31 @@ namespace TribeWallet.Migrations
                     b.Navigation("Usuario");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.CompromissoFinanceiro", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.CompromissoFinanceiro", b =>
                 {
                     b.Navigation("Participacoes");
 
                     b.Navigation("Relatorios");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Grupo", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Grupo", b =>
                 {
                     b.Navigation("Compromissos");
 
                     b.Navigation("Integrantes");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Integrante", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Integrante", b =>
                 {
                     b.Navigation("Compromissos");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.IntegranteCompromisso", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.IntegranteCompromisso", b =>
                 {
                     b.Navigation("Pagamentos");
                 });
 
-            modelBuilder.Entity("TribeWallet.Entities.Usuario", b =>
+            modelBuilder.Entity("TribeWallet.Domain.Entities.Usuario", b =>
                 {
                     b.Navigation("HistoricoAlteracoes");
 
