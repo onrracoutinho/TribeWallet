@@ -7,8 +7,9 @@ namespace TribeWallet.Application.IntegranteCompromisso.DTOs;
 public class IntegranteCompromissoResponseDTO
 {
     public string IntegranteCompromissoToken { get; set; }
+    public string CompromissoFinanceiroToken { get; set; }
     public IntegranteResponseDTO Integrante { get; set; }
-    public CompromissoFinanceiroResponseDTO CompromissoFinanceiro { get; set; }
+    public CompromissoFinanceiroResumoDTO CompromissoFinanceiro { get; set; }
     public decimal ValorDevedor { get; set; }
     public decimal ValorPago { get; set; }
     public ICollection<PagamentoResponseDTO> Pagamentos { get; set; } = [];
