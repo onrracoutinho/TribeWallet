@@ -17,15 +17,18 @@ Este projeto é **cross-platform**: pode ser buildado e executado tanto em **Win
 
 ## 📂 Clonando o projeto
 
-bash
+Este projeto faz parte de um monorepo — a API (.NET 8) está na pasta `Backend/`. Clone o repositório completo:
 
-```
-git clone https://github.com/TribeWallet/Backend.git
+```bash
+git clone https://github.com/onrracoutinho/TribeWallet.git
+cd TribeWallet/Backend
 ```
 
-ou, caso prefira via SSH
-```
-git clone git@github.com:TribeWallet/Backend.git
+ou, caso prefira via SSH:
+
+```bash
+git clone git@github.com:onrracoutinho/TribeWallet.git
+cd TribeWallet/Backend
 ```
 
 ## ⚙️ Configuração do ambiente
